@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Mobil ve tüm ekran boyutlarında düzgün görünüm için viewport ayarı -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çocuklar İçin İslami Videolar - Video Arşivi ve İzleme Merkezi</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Yazı Tipi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            noor: {
+              50: '#f2fbf7',
+              100: '#dff5eb',
+              200: '#c0e9d7',
+              500: '#168a63',
+              600: '#0f6e4f',
+              700: '#0d5840',
+              800: '#0b4634',
+            },
+            warm: {
+              50: '#fdfaf3',
+              100: '#fbf2dc',
+              500: '#d4882a',
+              600: '#b66d1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #playerFullscreenBox:fullscreen {
+      background-color: #090d10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #playerFullscreenBox:-webkit-full-screen {
+      background-color: #090d10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-warm-50 text-slate-800 min-h-screen flex flex-col selection:bg-noor-200 selection:text-noor-800">
+
+  <!-- ==================== ÜST KISIM (HEADER) ==================== -->
+  <header class="bg-white/95 backdrop-blur border-b border-emerald-900/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-noor-600 to-noor-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-noor-600/20" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              <path d="M19 3v4"></path>
+              <path d="M21 5h-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+              Çocuklar İçin İslami Videolar
+            </h1>
+            <p class="text-xs sm:text-sm font-medium text-noor-700 mt-0.5">
+              İmanlı, vicdanlı ve güzel ahlaklı nesiller için seçilmiş video arşivi
+            </p>
+          </div>
+        </div>
+
+        <!-- Arama ve Hızlı Ekleme -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <div class="w-full sm:w-72 xl:w-88 relative">
+            <label for="searchInput" class="sr-only">Video ara</label>
+            <div class="relative flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Başlık, değer veya konu ara..."
+                class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600 focus:bg-white transition"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                title="Aramayı temizle"
+                class="hidden absolute right-2.5 p-1 text-slate-400 hover:text-slate-700 rounded-lg transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="openAddModalBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold shadow-xs transition shrink-0 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span>Video Ekle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kategori Filtreleme Butonları -->
+      <nav aria-label="Video kategorileri" class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" data-category="Tümü" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Tümü
+        </button>
+        <button type="button" data-category="İlahili ve Dualı Ninniler" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          İlahili ve Dualı Ninniler
+        </button>
+        <button type="button" data-category="Çocuk İlahileri" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Çocuk İlahileri
+        </button>
+        <button type="button" data-category="Çizgi Filmler" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Çizgi Filmler
+        </button>
+        <button type="button" data-category="Peygamber Kıssaları ve Siyer" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Peygamber Kıssaları ve Siyer
+        </button>
+        <button type="button" data-category="Elif-Ba, Kur'an ve Namaz" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          Elif-Ba, Kur'an ve Namaz
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ANA İÇERİK (VİDEO VİTRİNİ) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Bilgi ve Sonuç Özeti Çubuğu -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+      <div class="flex items-center gap-2 text-sm text-slate-600">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-noor-500"></span>
+        <span id="resultCountText" class="font-medium">Videolar yükleniyor...</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <span>Yeni içerik eklemek için <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700 font-semibold">videos</code> listesini düzenleyebilir veya <strong>Video Ekle</strong> butonunu kullanabilirsiniz.</span>
+        <button
+          id="copyListBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition cursor-pointer"
+        >
+          Listeyi Kopyala
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Kartları Grid Alanı -->
+    <section id="videoGrid" aria-label="Seçilmiş videolar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></section>
+
+    <!-- Boş Durum -->
+    <div id="emptyState" class="hidden bg-white border border-slate-200/80 rounded-2xl p-10 text-center max-w-lg mx-auto my-8 shadow-xs">
+      <div class="w-12 h-12 rounded-2xl bg-warm-100 text-warm-600 flex items-center justify-center mx-auto mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </div>
+      <h2 class="text-base font-bold text-slate-800">Aradığınız kriterde video bulunamadı</h2>
+      <p class="text-sm text-slate-500 mt-1">Farklı bir kelime deneyebilir veya tüm kategorilere geri dönebilirsiniz.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold transition cursor-pointer"
+      >
+        Filtreleri Sıfırla
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== ALT BİLGİ (FOOTER) ==================== -->
+  <footer class="bg-white border-t border-slate-200/80 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+      <p class="text-center sm:text-left">
+        İman, güzel ahlak, şükür, siyer ve temel dini bilgilerle büyüyen çocuklar için düzenlenmiş video arşivi.
+      </p>
+      <p class="font-medium text-slate-600">
+        Çocuklar İçin İslami Videolar Arşivi
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SAYFA İÇİ VİDEO OYNATICI MODAL ==================== -->
+  <div
+    id="playerModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalVideoTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
+  >
+    <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="flex items-start sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-noor-100 text-noor-800">
+              Kategori
+            </span>
+            <span id="modalValueBadge" class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-warm-100 text-warm-600">
+              Etiket
+            </span>
+          </div>
+          <h2 id="modalVideoTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">
+            Video Başlığı
+          </h2>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Oynatıcıyı kapat"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition shrink-0 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="playerFullscreenBox" class="bg-black relative">
+        <div class="relative w-full aspect-video">
+          <iframe
+            id="youtubeIframe"
+            src=""
+            title="YouTube Video Oynatıcı"
+            class="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            allowfullscreen
+            webkitallowfullscreen
+            mozallowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4">
+        <p id="modalVideoDescription" class="text-sm text-slate-600 leading-relaxed"></p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-slate-100">
+          <button
+            id="fullscreenBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+              <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+            </svg>
+            <span id="fullscreenBtnText">Tam Ekran</span>
+          </button>
+
+          <a
+            id="modalYoutubeLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition"
+          >
+            <span>YouTube'da Aç</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14 21 3"></path>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== YENİ VİDEO EKLEME MODALI ==================== -->
+  <div
+    id="addVideoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto"
+  >
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-50 border-b border-slate-200">
+        <h2 id="addModalTitle" class="text-base font-bold text-slate-900">Arşive Yeni Video / Liste Ekle</h2>
+        <button
+          id="closeAddModalBtn"
+          type="button"
+          aria-label="Pencereyi kapat"
+          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addVideoForm" class="p-5 space-y-4">
+        <div>
+          <label for="newTitle" class="block text-xs font-semibold text-slate-700 mb-1">Başlık *</label>
+          <input id="newTitle" type="text" required placeholder="Örn: Hz. Süleyman ve Karınca Kıssası" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600">
+              <option value="İlahili ve Dualı Ninniler">İlahili ve Dualı Ninniler</option>
+              <option value="Çocuk İlahileri">Çocuk İlahileri</option>
+              <option value="Çizgi Filmler">Çizgi Filmler</option>
+              <option value="Peygamber Kıssaları ve Siyer">Peygamber Kıssaları ve Siyer</option>
+              <option value="Elif-Ba, Kur'an ve Namaz">Elif-Ba, Kur'an ve Namaz</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="newBadge" class="block text-xs font-semibold text-slate-700 mb-1">Etiket</label>
+            <input id="newBadge" type="text" placeholder="Örn: Çizgi Film • Değerler" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
+          </div>
+        </div>
+
+        <div>
+          <label for="newYoutube" class="block text-xs font-semibold text-slate-700 mb-1">YouTube Bağlantısı veya Video ID (İsteğe bağlı)</label>
+          <input id="newYoutube" type="text" placeholder="https://www.youtube.com/watch?v=... veya 11 haneli ID" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
+        </div>
+
+        <div>
+          <label for="newDescription" class="block text-xs font-semibold text-slate-700 mb-1">Açıklama</label>
+          <textarea id="newDescription" rows="2" placeholder="İçerik hakkında kısa açıklama..." class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="cancelAddModalBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            İptal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold transition cursor-pointer">
+            Listeye Ekle
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== UYGULAMA MANTIĞI VE VİDEO LİSTESİ ==================== -->
+  <script>
+    /**
+     * `youtube` alanına tam YouTube linki, oynatma listesi linki veya 11 karakterlik VIDEO_ID girebilirsiniz.
+     * Belirli bir video veya liste bağlantısı girildiğinde sayfa içi oynatıcı aktifleşir.
+     */
+    const videos = [
+      // ==================== İLAHİLİ VE DUALI NİNNİLER ====================
+      {
+        id: 'ninni-1',
+        title: 'Allahu Allah İlahi Ninniler (1 Saat)',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: '1 Saat • Uyku & Huzur',
+        description: 'Çocukların uykuya huzurla dalmasına eşlik eden, sade ve sakin ilahili ninni derlemesi.'
+      },
+      {
+        id: 'ninni-2',
+        title: 'Ninni İlahiler Tüm Albüm (Mesut Döner)',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: 'Albüm • İlahili Ninni',
+        description: 'Mesut Döner seslendirmesinden çocuklara yönelik huzur verici ninni ve ilahi albümü.'
+      },
+      {
+        id: 'ninni-3',
+        title: 'Sordum Sarı Çiçeğe İlahi Ninnisi (1 Saat)',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: '1 Saat • Tasavvuf & Ninni',
+        description: 'Yunus Emre’nin sevilen dizelerinden esinlenen, uzun süreli ve yumuşak ezgili ilahi ninni.'
+      },
+      {
+        id: 'ninni-4',
+        title: 'İlahili Ninni: Can-ı Dilden Aşık Oldum Muhammed\'e',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: 'Peygamber Sevgisi • Ninni',
+        description: 'Peygamber sevgisini ve gönül huzurunu çocukların kalbine işleyen sakin ilahili ninni.'
+      },
+      {
+        id: 'ninni-5',
+        title: 'Dualı Ninni 1 Saat Kesintisiz',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: '1 Saat Kesintisiz • Dua',
+        description: 'Akşam vakti ve uyku öncesi için koruyucu temenniler ve dualarla örülmüş kesintisiz ninni.'
+      },
+      {
+        id: 'ninni-6',
+        title: 'Ya Allah İlahi Ninnisi',
+        youtube: 'https://youtu.be',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: 'Zikir & Huzur • Ninni',
+        description: 'Sakin melodisi ve Allah sevgisini hatırlatan sözleriyle çocuklara güven veren ilahi ninni.'
+      },
+      {
+        id: 'ninni-7',
+        title: 'Dualı ve İlahi Ninniler Albümü (Anne Sesinden Esma ve Bismillah Ninnileri)',
+        youtube: 'https://youtube.com',
+        category: 'İlahili ve Dualı Ninniler',
+        badge: 'Anne Sesi • Esma & Besmele',
+        description: 'Anne şefkatiyle seslendirilen, Esma-ül Hüsna ve Besmele vurgulu dualı ve ilahili ninni albümü.'
+      },
+
+      // ==================== ÇOCUK İLAHİLERİ ====================
+      {
+        id: 'ilahi-1',
+        title: 'Diyanet Çocuk İlahileri Oynatma Listesi (39 Video)',
+        youtube: 'https://www.youtube.com/playlist?list=PL6NHp-xVbZGdHLtlSR4vJHqJ0vrDHh76P',
+        category: 'Çocuk İlahileri',
+        badge: '39 Video • Diyanet Çocuk',
+        description: 'Diyanet tarafından hazırlanan, çocukların neşeyle eşlik edebileceği 39 parçalık ilahi oynatma listesi.'
+      },
+      {
+        id: 'ilahi-2',
+        title: 'İmanın Şartı Altıdır Çocuk İlahisi',
+        youtube: 'https://youtube.com',
+        category: 'Çocuk İlahileri',
+        badge: 'İmanın Şartları • İlahi',
+        description: 'İmanın altı şartını ritmik ve akılda kalıcı sözlerle çocuklara öğreten eğitici ilahi.'
+      },
+      {
+        id: 'ilahi-3',
+        title: 'Ey Müslüman Ahlaklı Ol İlahisi',
+        youtube: 'https://youtube.com',
+        category: 'Çocuk İlahileri',
+        badge: 'Güzel Ahlak • İlahi',
+        description: 'Doğruluk, saygı ve güzel ahlak ilkelerini çocuklara neşeli bir dille hatırlatan ilahi.'
+      },
+      {
+        id: 'ilahi-4',
+        title: 'Güzel Allah\'ım Dini Çocuk Şarkısı',
+        youtube: 'https://youtube.com',
+        category: 'Çocuk İlahileri',
+        badge: 'Allah Sevgisi • Şarkı',
+        description: 'Yaratıcı sevgisi ve şükür duygusunu pekiştiren sade ve anlaşılır çocuk şarkısı.'
+      },
+      {
+        id: 'ilahi-5',
+        title: 'Karışık Çocuk İlahileri Derlemesi',
+        youtube: 'https://www.youtube.com/watch?v=Ok7-dGwajXg',
+        category: 'Çocuk İlahileri',
+        badge: 'Derleme • Çocuk İlahileri',
+        description: 'Farklı temalarda seçilmiş, çocukların severek dinleyebileceği karışık ilahi seçkisi.'
+      },
+      {
+        id: 'ilahi-6',
+        title: 'Ömer ve Hana İslami Çocuk Şarkıları Albümü',
+        youtube: 'https://youtube.com',
+        category: 'Çocuk İlahileri',
+        badge: 'Ömer ve Hana • Albüm',
+        description: 'Günlük yaşamdan sahnelerle iman, paylaşma ve güzel alışkanlıkları işleyen çocuk şarkıları albümü.'
+      },
+      {
+        id: 'ilahi-7',
+        title: 'Çocuklar İçin En Güzel İlahiler ve Değerler Eğitimi Şarkıları',
+        youtube: 'https://www.youtube.com/playlist?list=PL_oW_wG6pUMpWuvLSEnAIM4aXuHp51phU',
+        category: 'Çocuk İlahileri',
+        badge: 'Değerler Eğitimi • Şarkılar',
+        description: 'Sevgi, saygı, doğruluk ve yardımlaşma değerlerini müzikle destekleyen seçkin çocuk şarkıları.'
+      },
+
+      // ==================== ÇİZGİ FİLMLER ====================
+      {
+        id: 'cizgi-1',
+        title: 'TRT Diyanet Çocuk Resmi Kanalı',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Resmi Kanal • TRT Diyanet Çocuk',
+        description: 'Pedagojik olarak gözetilmiş çizgi filmler, değerler eğitimi ve eğitici çocuk programları kanalı.'
+      },
+      {
+        id: 'cizgi-2',
+        title: 'TRT Diyanet Çocuk Uzun Metraj Çizgi Filmler Listesi',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Uzun Metraj • Çizgi Film',
+        description: 'Ailece izlenebilecek, hikayesi güçlü ve ahlaki mesajlar içeren uzun metraj çizgi filmler.'
+      },
+      {
+        id: 'cizgi-3',
+        title: 'Diyanet Çocuk Eski Arşiv Kanalı',
+        youtube: 'https://www.youtube.com/diyanetcocuk',
+        category: 'Çizgi Filmler',
+        badge: 'Arşiv • Diyanet Çocuk',
+        description: 'Geçmiş dönemlerde yayınlanmış, iman ve güzel ahlak temalı klasik çocuk içerikleri arşivi.'
+      },
+      {
+        id: 'cizgi-4',
+        title: 'Nussa ve Rarra Türkçe Çizgi Film Serisi',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Nussa ve Rarra • Türkçe Seri',
+        description: 'Kardeşlik, yardımlaşma, selamlaşma ve dua etme gibi konuları sevimli karakterlerle işleyen popüler çizgi dizi.'
+      },
+      {
+        id: 'cizgi-5',
+        title: 'Ömer ve Hana Türkçe Uzun Bölümler Listesi',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Ömer ve Hana • Uzun Bölümler',
+        description: 'Günlük hayatta karşılaşılan durumlar üzerinden İslami adabı anlatan uzun çizgi film bölümleri.'
+      },
+      {
+        id: 'cizgi-6',
+        title: 'Nussa ve Rarra / Ömer ve Hana Karışık Uzun Bölümler (89 Video)',
+        youtube: 'https://www.youtube.com/playlist?list=PLpbDUvx-RHn_zyIhQ-F3I3816VxBLESIg',
+        category: 'Çizgi Filmler',
+        badge: '89 Video • Uzun Bölümler',
+        description: 'Nussa, Rarra, Ömer ve Hana’nın sevilen uzun bölümlerinden oluşan geniş izleme listesi.'
+      },
+      {
+        id: 'cizgi-7',
+        title: 'İslami Çizgi Filmler Arşivi (33 Video - Sevgi Okulu, İmanın 6 Şartı)',
+        youtube: 'https://www.youtube.com/playlist?list=PLypGzLETv7QgwWyQ2cdeGrflzBc2Ho39e',
+        category: 'Çizgi Filmler',
+        badge: '33 Video • İmanın 6 Şartı',
+        description: 'Sevgi Okulu ve İmanın Altı Şartı gibi temel konuları hikâyelerle anlatan 33 videoluk arşiv.'
+      },
+      {
+        id: 'cizgi-8',
+        title: 'İslami Çizgi Filmler Geniş Arşiv (191 Video - Bibercik TV)',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: '191 Video • Bibercik TV',
+        description: 'Bibercik TV bünyesinde yer alan, ahlak ve değerler temalı 191 videodan oluşan kapsamlı seçki.'
+      },
+      {
+        id: 'cizgi-9',
+        title: 'Ahlaki Değerler Eğitimi Çizgi Film Listesi',
+        youtube: 'https://www.youtube.com/playlist?list=PLypGzLETv7QjNoy9gedZIWyqws7hO0qjL',
+        category: 'Çizgi Filmler',
+        badge: 'Değerler Eğitimi • Çizgi Film',
+        description: 'Dürüstlük, vefa, merhamet ve sorumluluk bilincini geliştiren çizgi film bölümleri.'
+      },
+      {
+        id: 'cizgi-10',
+        title: 'Güzel Ahlak - Çocuklar İçin İslami Hikayeler Listesi',
+        youtube: 'https://www.youtube.com/playlist?list=PL6NHp-xVbZGdAfU8HRNjob-UXIqjXUEqU',
+        category: 'Çizgi Filmler',
+        badge: 'Güzel Ahlak • Hikayeler',
+        description: 'Çocukların kolayca özdeşlik kurabileceği, güzel ahlak vurgulu kısa hikâye ve animasyonlar.'
+      },
+      {
+        id: 'cizgi-11',
+        title: 'Kanal 7 Çocuk Dini Çizgi Filmler ve Hikayeler Listesi',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Kanal 7 Çocuk • Hikayeler',
+        description: 'Dini kıssalar, değerler ve eğitici çocuk hikâyelerinden oluşan çizgi film listesi.'
+      },
+      {
+        id: 'cizgi-12',
+        title: 'İmanın Şartları 3D Çizgi Film',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: '3D Animasyon • İmanın Şartları',
+        description: 'Üç boyutlu animasyon anlatımıyla imanın esaslarını çocuklara görsel olarak tanıtan çizgi film.'
+      },
+      {
+        id: 'cizgi-13',
+        title: 'Ahlak - En Değerli Hazinemiz Animasyonu',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Animasyon • Ahlak',
+        description: 'Güzel ahlakın insan hayatındaki yerini ve değerini vurgulayan eğitici animasyon.'
+      },
+      {
+        id: 'cizgi-14',
+        title: 'Çocukşah İslami Hikayeler ve Ahlak Serisi',
+        youtube: 'https://youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Çocukşah • Ahlak Serisi',
+        description: 'İslami hikâyeler ve ahlaki davranış örneklerini çocuklara uygun dille aktaran seri.'
+      },
+      {
+        id: 'cizgi-15',
+        title: 'Riko - Bilgiden Önce Ahlak Çizgi Filmi',
+        youtube: 'youtube.com',
+        category: 'Çizgi Filmler',
+        badge: 'Riko • Ahlak & Bilgi',
+        description: 'Bilginin güzel ahlakla birleştiğinde anlam kazandığını anlatan düşündürücü çizgi film.'
+      },
+      {
+        id: 'cizgi-16',
+        title: 'Güzel Ahlak Masalları Derlemesi',
+        youtube: 'https://www.youtube.com/watch?v=6vxNTgkqDXU',
+        category: 'Çizgi Filmler',
+        badge: 'Masallar • Güzel Ahlak',
+        description: 'İyilik, adalet, saygı ve empati temalı güzel ahlak masallarından oluşan derleme.'
+      },
+
+      // ==================== PEYGAMBER KISSALARI VE SİYER ====================
+      {
+        id: 'siyer-1',
+        title: 'Peygamberlerin Hayatı 4K Çizgi Film Listesi',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: '4K Kalite • Peygamber Kıssaları',
+        description: 'Yüksek görüntü kalitesiyle peygamberlerin hayatından ibretlik kıssaları sunan çizgi film listesi.'
+      },
+      {
+        id: 'siyer-2',
+        title: 'Peygamberlerin Hayatı Animasyonlu Videolar (21 Video)',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: '21 Video • Animasyon',
+        description: 'Peygamberlerin mücadelelerini, sabırlarını ve tebliğlerini anlatan 21 animasyon video.'
+      },
+      {
+        id: 'siyer-3',
+        title: 'Çocuklar İçin Peygamberimizin Hayatı Serisi (54 Video)',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: '54 Video • Siyer Serisi',
+        description: 'Hz. Muhammed’in (s.a.v.) hayatını çocukların yaşına uygun bölümlerle anlatan 54 videoluk seri.'
+      },
+      {
+        id: 'siyer-4',
+        title: 'Çizgilerle Tarihten Sayfalar: Peygamberimiz (Diyanet TV)',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: 'Diyanet TV • Siyer',
+        description: 'Diyanet TV’nin çizgilerle siyer anlatımını bir araya getiren bilgilendirici tarih ve siyer serisi.'
+      },
+      {
+        id: 'siyer-5',
+        title: 'Siyer Bahçesi 1 Saatlik Çizgi Film ve Hikaye',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: '1 Saat • Siyer Bahçesi',
+        description: 'Peygamberimizin hayatını ve örnek davranışlarını bir arada sunan 1 saatlik özel içerik.'
+      },
+      {
+        id: 'siyer-6',
+        title: 'Hz. Yusuf Çizgi Filmi',
+        youtube: 'youtube.com',
+        category: 'Peygamber Kıssaları ve Siyer',
+        badge: 'Hz. Yusuf (a.s.) • Çizgi Film',
+        description: 'Sabır, iffet, bağışlayıcılık ve Rabbine tevekkül kıssasını anlatan Hz. Yusuf çizgi filmi.'
+      },
+
+      // ==================== ELİF-BA, KUR'AN VE NAMAZ ====================
+      {
+        id: 'kuran-1',
+        title: 'Diyanet Elifbâ - Kur\'an Öğreniyorum Video Dersleri (53 Ders)',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: '53 Ders • Diyanet Elifbâ',
+        description: 'Harflerin tanınmasından okuma uygulamalarına kadar adım adım ilerleyen 53 derslik Elif-Ba serisi.'
+      },
+      {
+        id: 'kuran-2',
+        title: 'Diyanet Kur\'an Portalı İnteraktif Sesli Elif-Ba',
+        youtube: 'diyanet.gov.tr',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'İnteraktif • Sesli Elif-Ba',
+        description: 'Harflerin doğru telaffuzunu dinleyerek tekrar yapmaya imkân veren etkileşimli Elif-Ba kaynağı.'
+      },
+      {
+        id: 'kuran-3',
+        title: 'Diyanet TV Elif Ba Çocuk İlahileri',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Elif-Ba • Çocuk İlahileri',
+        description: 'Arapça harfleri ve okuma heyecanını sevimli ilahilerle pekiştiren Diyanet TV içerikleri.'
+      },
+      {
+        id: 'kuran-4',
+        title: 'Elif Teyze ile Diyanet Elifba Video Serisi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Elif Teyze • Elif-Ba',
+        description: 'Çocuklara sıcak ve sabırlı bir üslupla harfleri ve heceleri öğreten video eğitim serisi.'
+      },
+      {
+        id: 'kuran-5',
+        title: '5 Vakit Namaz Çizgi Film Listesi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: '5 Vakit Namaz • Çizgi Film',
+        description: 'Sabah, öğle, ikindi, akşam ve yatsı namazlarının vakitlerini ve önemini anlatan çizgi filmler.'
+      },
+      {
+        id: 'kuran-6',
+        title: 'Namaz Öğreniyorum (Ahmet ve Sevimli Dostları)',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Namaz Eğitimi • Çizgi Film',
+        description: 'Ahmet ve arkadaşlarıyla birlikte namaz kılmayı kolay ve keyifli şekilde öğrenme serisi.'
+      },
+      {
+        id: 'kuran-7',
+        title: 'Çocuklar İçin Namaz ve Abdest Eğitimi Çizgi Filmi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Abdest & Namaz • Eğitim',
+        description: 'Abdest almanın ve namaz kılmanın adımlarını sade görsellerle anlatan eğitici çizgi film.'
+      },
+      {
+        id: 'kuran-8',
+        title: 'Çocuklar İçin Animasyonlu 11 Namaz Suresi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: '11 Sure • Animasyon',
+        description: 'Namazda okunan kısa surelerin okunuşunu ve anlamını çocuklara kazandıran animasyon seti.'
+      },
+      {
+        id: 'kuran-9',
+        title: 'Chilimburi Namaz Sure ve Duaları Listesi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Sure ve Dualar • Liste',
+        description: 'Çocukların kolay ezberleyebileceği namaz sureleri ve dualarından oluşan oynatma listesi.'
+      },
+      {
+        id: 'kuran-10',
+        title: 'Çocuklar İçin Namaz Duaları Eğitim Seti',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Namaz Duaları • Eğitim Seti',
+        description: 'Sübhaneke, Ettehiyyatü, Salli-Barik ve Rabbena dualarını öğreten çocuklara özel eğitim seti.'
+      },
+      {
+        id: 'kuran-11',
+        title: 'Yüce Allah\'ı Tanıma ve Temel Dini Bilgiler Çizgi Film Listesi',
+        youtube: 'youtube.com',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: 'Temel Dini Bilgiler • Liste',
+        description: 'Yaratıcıyı tanıma, ibadet bilinci ve temel dini kavramları anlaşılır kılan çizgi filmler.'
+      },
+      {
+        id: 'kuran-12',
+        title: 'Din Kültürü ve Ahlak Bilgisi Çizgi Filmler Arşivi (120+ Video)',
+        youtube: 'https://www.youtube.com/playlist?list=PLPys1om7jEiiNekhl9Egmf5S24jmRdCWC',
+        category: 'Elif-Ba, Kur\'an ve Namaz',
+        badge: '120+ Video • Geniş Arşiv',
+        description: 'Temel dini bilgiler, ahlak ve değerler konularında 120’den fazla animasyon ve eğitici video.'
+      }
+    ];
+
+    /**
+     * Verilen YouTube URL'si veya doğrudan VIDEO_ID metninden 11 karakterlik
+     * YouTube video kimliğini (VIDEO_ID) güvenli şekilde ayrıştırır.
+     */
+    function extractYouTubeId(input) {
+      if (!input || typeof input !== 'string') return '';
+      const trimmed = input.trim();
+
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+        return trimmed;
+      }
+
+      const patterns = [
+        /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/
+      ];
+
+      for (const pattern of patterns) {
+        const match = trimmed.match(pattern);
+        if (match && match[1]) {
+          return match[1];
+        }
+      }
+
+      return '';
+    }
+
+    /**
+     * Verilen YouTube URL'sinden oynatma listesi kimliğini (list) ayrıştırır.
+     */
+    function extractYouTubePlaylistId(input) {
+      if (!input || typeof input !== 'string') return '';
+      const match = input.trim().match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      return match && match[1] ? match[1] : '';
+    }
+
+    /**
+     * Video objesine göre önizleme görseli, embed oynatıcı ve izleme/arama bağlantısını üretir.
+     */
+    function buildVideoMedia(video) {
+      const videoId = extractYouTubeId(video.youtube);
+      const playlistId = extractYouTubePlaylistId(video.youtube);
+      const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(video.title + ' çocuk')}`;
+
+      if (!videoId && !playlistId) {
+        return {
+          hasDirectVideo: false,
+          videoId: '',
+          thumbnailUrl: '',
+          embedUrl: '',
+          watchUrl: searchUrl,
+          externalLabel: "YouTube'da Ara"
+        };
+      }
+
+      if (playlistId && !videoId) {
+        return {
+          hasDirectVideo: true,
+          videoId: '',
+          thumbnailUrl: '',
+          embedUrl: `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}&autoplay=1&rel=0`,
+          watchUrl: `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`,
+          externalLabel: "YouTube'da Aç"
+        };
+      }
+
+      const listParam = playlistId ? `&list=${encodeURIComponent(playlistId)}` : '';
+      const watchListParam = playlistId ? `&list=${encodeURIComponent(playlistId)}` : '';
+
+      return {
+        hasDirectVideo: true,
+        videoId,
+        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0${listParam}`,
+        watchUrl: `https://www.youtube.com/watch?v=${videoId}${watchListParam}`,
+        externalLabel: "YouTube'da Aç"
+      };
+    }
+
+    // ==================== DURUM YÖNETİMİ (STATE) ====================
+    const state = {
+      selectedCategory: 'Tümü',
+      searchQuery: '',
+      activeVideoId: null
+    };
+
+    // ==================== DOM REFERANSLARI ====================
+    const videoGrid = document.getElementById('videoGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultCountText = document.getElementById('resultCountText');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyListBtn = document.getElementById('copyListBtn');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+
+    // Oynatıcı modal elemanları
+    const playerModal = document.getElementById('playerModal');
+    const playerFullscreenBox = document.getElementById('playerFullscreenBox');
+    const youtubeIframe = document.getElementById('youtubeIframe');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenBtnText = document.getElementById('fullscreenBtnText');
+    const modalVideoTitle = document.getElementById('modalVideoTitle');
+    const modalVideoDescription = document.getElementById('modalVideoDescription');
+    const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+    const modalValueBadge = document.getElementById('modalValueBadge');
+    const modalYoutubeLink = document.getElementById('modalYoutubeLink');
+
+    // Video ekleme modal elemanları
+    const addVideoModal = document.getElementById('addVideoModal');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+    const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
+    const addVideoForm = document.getElementById('addVideoForm');
+
+    // ==================== KATEGORİ BUTON STİLLERİ ====================
+    function updateCategoryButtonStyles() {
+      categoryButtons.forEach((btn) => {
+        const isSelected = btn.dataset.category === state.selectedCategory;
+        btn.className = isSelected
+          ? 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-noor-600 text-white shadow-xs cursor-pointer'
+          : 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-100 hover:bg-slate-200/80 text-slate-700 cursor-pointer';
+      });
+    }
+
+    // ==================== FİLTRELEME VE LİSTELEME ====================
+    function getFilteredVideos() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return videos.filter((item) => {
+        const matchesCategory = state.selectedCategory === 'Tümü' || item.category === state.selectedCategory;
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderVideos() {
+      updateCategoryButtonStyles();
+      const filtered = getFilteredVideos();
+
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.trim().length === 0);
+
+      if (state.selectedCategory === 'Tümü' && !state.searchQuery.trim()) {
+        resultCountText.textContent = `Toplam ${filtered.length} içerik listeleniyor`;
+      } else {
+        resultCountText.textContent = `${filtered.length} içerik bulundu`;
+      }
+
+      if (filtered.length === 0) {
+        videoGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      videoGrid.innerHTML = filtered
+        .map((video) => {
+          const media = buildVideoMedia(video);
+
+          const previewBlock = media.hasDirectVideo
+            ? `
+              <div class="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer" onclick="openPlayerModal('${escapeHtml(video.id)}')">
+                ${
+                  media.thumbnailUrl
+                    ? `<img
+                        src="${media.thumbnailUrl}"
+                        alt="${escapeHtml(video.title)}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.style.display='none';"
+                        class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                      />`
+                    : `<div class="w-full h-full bg-gradient-to-br from-noor-700 to-slate-900 flex items-center justify-center p-4 text-center">
+                        <span class="text-white/90 text-xs font-semibold">Oynatma Listesi Hazır</span>
+                      </div>`
+                }
+                <div class="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition flex items-center justify-center">
+                  <span class="w-12 h-12 rounded-full bg-white/95 text-noor-700 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 backdrop-blur-xs text-white text-[11px] font-semibold">
+                  ${escapeHtml(video.category)}
+                </span>
+              </div>
+            `
+            : `
+              <div class="relative aspect-video bg-gradient-to-br from-noor-50 via-warm-50 to-noor-100/80 border-b border-slate-100 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/90 border border-noor-200 text-noor-800 text-[11px] font-semibold">
+                    ${escapeHtml(video.category)}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-warm-100 text-warm-600 text-[10px] font-semibold">
+                    Bağlantı Bekliyor
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 my-auto">
+                  <div class="w-11 h-11 rounded-2xl bg-noor-600/10 text-noor-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                    </svg>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-snug">
+                    YouTube linki eklendiğinde doğrudan oynatılır; şimdilik aramayla açabilirsiniz.
+                  </p>
+                </div>
+              </div>
+            `;
+
+          const primaryAction = media.hasDirectVideo
+            ? `
+              <button
+                type="button"
+                onclick="openPlayerModal('${escapeHtml(video.id)}')"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+                <span>Sayfada İzle</span>
+              </button>
+            `
+            : `
+              <a
+                href="${media.watchUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-xs sm:text-sm font-semibold transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <span>${escapeHtml(media.externalLabel)}</span>
+              </a>
+            `;
+
+          const secondaryAction = media.hasDirectVideo
+            ? `
+              <a
+                href="${media.watchUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition shrink-0"
+                title="YouTube'da yeni sekmede aç"
+              >
+                <span>YouTube</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6"></path>
+                  <path d="M10 14 21 3"></path>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+              </a>
+            `
+            : '';
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-noor-500/40 transition duration-200 flex flex-col justify-between group">
+              <div>
+                ${previewBlock}
+                <div class="p-4">
+                  <div class="mb-2">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-warm-100 text-warm-600 text-[11px] font-semibold">
+                      ${escapeHtml(video.badge)}
+                    </span>
+                  </div>
+                  <h2 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                    ${escapeHtml(video.title)}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed line-clamp-3">
+                    ${escapeHtml(video.description)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 pt-2 flex items-center gap-2 border-t border-slate-100">
+                ${primaryAction}
+                ${secondaryAction}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // ==================== SAYFA İÇİ OYNATICI VE TAM EKRAN ====================
+    function openPlayerModal(videoId) {
+      const video = videos.find((v) => v.id === videoId);
+      if (!video) return;
+
+      const media = buildVideoMedia(video);
+      if (!media.hasDirectVideo) {
+        window.open(media.watchUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      state.activeVideoId = video.id;
+      modalVideoTitle.textContent = video.title;
+      modalVideoDescription.textContent = video.description;
+      modalCategoryBadge.textContent = video.category;
+      modalValueBadge.textContent = video.badge;
+      modalYoutubeLink.href = media.watchUrl;
+      youtubeIframe.src = media.embedUrl;
+
+      playerModal.classList.remove('hidden');
+      playerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    async function closePlayerModal() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        try {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (_) {}
+      }
+
+      youtubeIframe.src = '';
+      state.activeVideoId = null;
+
+      playerModal.classList.add('hidden');
+      playerModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    async function toggleFullscreenPlayer() {
+      const target = playerFullscreenBox;
+      const isCurrentlyFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+      try {
+        if (!isCurrentlyFullscreen) {
+          if (target.requestFullscreen) {
+            await target.requestFullscreen();
+          } else if (target.webkitRequestFullscreen) {
+            target.webkitRequestFullscreen();
+          } else if (youtubeIframe.requestFullscreen) {
+            await youtubeIframe.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      } catch (err) {
+        try {
+          if (youtubeIframe.requestFullscreen) {
+            await youtubeIframe.requestFullscreen();
+          }
+        } catch (_) {
+          console.warn('Tam ekran modu başlatılamadı:', err);
+        }
+      }
+    }
+
+    function handleFullscreenChange() {
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      fullscreenBtnText.textContent = active ? 'Tam Ekrandan Çık' : 'Tam Ekran';
+    }
+
+    // ==================== VİDEO EKLEME VE LİSTE KOPYALAMA ====================
+    function openAddModal() {
+      addVideoModal.classList.remove('hidden');
+      addVideoModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('newTitle').focus();
+    }
+
+    function closeAddModal() {
+      addVideoModal.classList.add('hidden');
+      addVideoModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      addVideoForm.reset();
+    }
+
+    addVideoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value;
+      const badge = document.getElementById('newBadge').value.trim() || category;
+      const youtube = document.getElementById('newYoutube').value.trim();
+      const description =
+        document.getElementById('newDescription').value.trim() ||
+        'Arşive yeni eklenen eğitici çocuk içeriği.';
+
+      if (!title) return;
+
+      videos.unshift({
+        id: `custom-${Date.now()}`,
+        title,
+        youtube,
+        category,
+        badge,
+        description
+      });
+
+      closeAddModal();
+      renderVideos();
+    });
+
+    copyListBtn.addEventListener('click', async () => {
+      const codeSnippet = `const videos = ${JSON.stringify(videos, null, 2)};`;
+      try {
+        await navigator.clipboard.writeText(codeSnippet);
+        const originalText = copyListBtn.textContent;
+        copyListBtn.textContent = 'Kopyalandı!';
+        setTimeout(() => {
+          copyListBtn.textContent = originalText;
+        }, 1800);
+      } catch (_) {
+        alert('Kopyalama izni verilemedi; dosyadaki `videos` dizisini doğrudan düzenleyebilirsiniz.');
+      }
+    });
+
+    // ==================== OLAY DİNLEYİCİLERİ ====================
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedCategory = btn.dataset.category;
+        renderVideos();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderVideos();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      renderVideos();
+      searchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      state.selectedCategory = 'Tümü';
+      state.searchQuery = '';
+      searchInput.value = '';
+      renderVideos();
+    });
+
+    closeModalBtn.addEventListener('click', closePlayerModal);
+    fullscreenBtn.addEventListener('click', toggleFullscreenPlayer);
+    openAddModalBtn.addEventListener('click', openAddModal);
+    closeAddModalBtn.addEventListener('click', closeAddModal);
+    cancelAddModalBtn.addEventListener('click', closeAddModal);
+
+    playerModal.addEventListener('click', (e) => {
+      if (e.target === playerModal) {
+        closePlayerModal();
+      }
+    });
+
+    addVideoModal.addEventListener('click', (e) => {
+      if (e.target === addVideoModal) {
+        closeAddModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!playerModal.classList.contains('hidden')) {
+          closePlayerModal();
+        } else if (!addVideoModal.classList.contains('hidden')) {
+          closeAddModal();
+        }
+      }
+    });
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+    renderVideos();
+  </script>
+</body>
+</html>
