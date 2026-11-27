@@ -103,7 +103,7 @@
           </div>
         </div>
 
-        <!-- Arama ve Hızlı Ekleme -->
+        <!-- Arama -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
           <div class="w-full sm:w-72 xl:w-88 relative">
             <label for="searchInput" class="sr-only">Video ara</label>
@@ -131,18 +131,6 @@
               </button>
             </div>
           </div>
-
-          <button
-            id="openAddModalBtn"
-            type="button"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold shadow-xs transition shrink-0 cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14"></path>
-              <path d="M5 12h14"></path>
-            </svg>
-            <span>Video Ekle</span>
-          </button>
         </div>
       </div>
 
@@ -180,7 +168,7 @@
         <span id="resultCountText" class="font-medium">Videolar yükleniyor...</span>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <span>Yeni içerik eklemek için <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700 font-semibold">videos</code> listesini düzenleyebilir veya <strong>Video Ekle</strong> butonunu kullanabilirsiniz.</span>
+        <span>Yeni içerik eklemek için <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700 font-semibold">videos</code> listesini düzenleyebilirsiniz.</span>
         <button
           id="copyListBtn"
           type="button"
@@ -315,76 +303,6 @@
     </div>
   </div>
 
-  <!-- ==================== YENİ VİDEO EKLEME MODALI ==================== -->
-  <div
-    id="addVideoModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="addModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto"
-  >
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <div class="flex items-center justify-between px-5 py-4 bg-slate-50 border-b border-slate-200">
-        <h2 id="addModalTitle" class="text-base font-bold text-slate-900">Arşive Yeni Video / Liste Ekle</h2>
-        <button
-          id="closeAddModalBtn"
-          type="button"
-          aria-label="Pencereyi kapat"
-          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition cursor-pointer"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <form id="addVideoForm" class="p-5 space-y-4">
-        <div>
-          <label for="newTitle" class="block text-xs font-semibold text-slate-700 mb-1">Başlık *</label>
-          <input id="newTitle" type="text" required placeholder="Örn: Hz. Süleyman ve Karınca Kıssası" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="newCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
-            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600">
-              <option value="İlahili ve Dualı Ninniler">İlahili ve Dualı Ninniler</option>
-              <option value="Çocuk İlahileri">Çocuk İlahileri</option>
-              <option value="Çizgi Filmler">Çizgi Filmler</option>
-              <option value="Peygamber Kıssaları ve Siyer">Peygamber Kıssaları ve Siyer</option>
-              <option value="Elif-Ba, Kur'an ve Namaz">Elif-Ba, Kur'an ve Namaz</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="newBadge" class="block text-xs font-semibold text-slate-700 mb-1">Etiket</label>
-            <input id="newBadge" type="text" placeholder="Örn: Çizgi Film • Değerler" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
-          </div>
-        </div>
-
-        <div>
-          <label for="newYoutube" class="block text-xs font-semibold text-slate-700 mb-1">YouTube Bağlantısı veya Video ID (İsteğe bağlı)</label>
-          <input id="newYoutube" type="text" placeholder="https://www.youtube.com/watch?v=... veya 11 haneli ID" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600" />
-        </div>
-
-        <div>
-          <label for="newDescription" class="block text-xs font-semibold text-slate-700 mb-1">Açıklama</label>
-          <textarea id="newDescription" rows="2" placeholder="İçerik hakkında kısa açıklama..." class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-noor-500/30 focus:border-noor-600"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="cancelAddModalBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
-            İptal
-          </button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-noor-600 hover:bg-noor-700 text-white text-sm font-semibold transition cursor-pointer">
-            Listeye Ekle
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- ==================== UYGULAMA MANTIĞI VE VİDEO LİSTESİ ==================== -->
   <script>
     /**
@@ -497,7 +415,7 @@
         youtube: 'https://music.youtube.com/playlist?list=PLpbDUvx-RHn8nblKVsjAuXaWC01pMch-g',
         category: 'Çocuk İlahileri',
         badge: 'Ömer ve Hana • Albüm',
-        description: 'Günlük yaşamdan sahnelerle iman, paylaşma ve güzel alışkanlıkları işleyen çocuk şarkıları albümü.'
+        description: 'Günlük hayattan sahnelerle iman, paylaşma ve güzel alışkanlıkları işleyen çocuk şarkıları albümü.'
       },
       {
         id: 'ilahi-7',
@@ -899,13 +817,6 @@
     const modalValueBadge = document.getElementById('modalValueBadge');
     const modalYoutubeLink = document.getElementById('modalYoutubeLink');
 
-    // Video ekleme modal elemanları
-    const addVideoModal = document.getElementById('addVideoModal');
-    const openAddModalBtn = document.getElementById('openAddModalBtn');
-    const closeAddModalBtn = document.getElementById('closeAddModalBtn');
-    const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
-    const addVideoForm = document.getElementById('addVideoForm');
-
     // ==================== KATEGORİ BUTON STİLLERİ ====================
     function updateCategoryButtonStyles() {
       categoryButtons.forEach((btn) => {
@@ -1167,46 +1078,7 @@
       fullscreenBtnText.textContent = active ? 'Tam Ekrandan Çık' : 'Tam Ekran';
     }
 
-    // ==================== VİDEO EKLEME VE LİSTE KOPYALAMA ====================
-    function openAddModal() {
-      addVideoModal.classList.remove('hidden');
-      addVideoModal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
-      document.getElementById('newTitle').focus();
-    }
-
-    function closeAddModal() {
-      addVideoModal.classList.add('hidden');
-      addVideoModal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
-      addVideoForm.reset();
-    }
-
-    addVideoForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('newTitle').value.trim();
-      const category = document.getElementById('newCategory').value;
-      const badge = document.getElementById('newBadge').value.trim() || category;
-      const youtube = document.getElementById('newYoutube').value.trim();
-      const description =
-        document.getElementById('newDescription').value.trim() ||
-        'Arşive yeni eklenen eğitici çocuk içeriği.';
-
-      if (!title) return;
-
-      videos.unshift({
-        id: `custom-${Date.now()}`,
-        title,
-        youtube,
-        category,
-        badge,
-        description
-      });
-
-      closeAddModal();
-      renderVideos();
-    });
-
+    // ==================== LİSTE KOPYALAMA ====================
     copyListBtn.addEventListener('click', async () => {
       const codeSnippet = `const videos = ${JSON.stringify(videos, null, 2)};`;
       try {
@@ -1250,9 +1122,6 @@
 
     closeModalBtn.addEventListener('click', closePlayerModal);
     fullscreenBtn.addEventListener('click', toggleFullscreenPlayer);
-    openAddModalBtn.addEventListener('click', openAddModal);
-    closeAddModalBtn.addEventListener('click', closeAddModal);
-    cancelAddModalBtn.addEventListener('click', closeAddModal);
 
     playerModal.addEventListener('click', (e) => {
       if (e.target === playerModal) {
@@ -1260,18 +1129,10 @@
       }
     });
 
-    addVideoModal.addEventListener('click', (e) => {
-      if (e.target === addVideoModal) {
-        closeAddModal();
-      }
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!playerModal.classList.contains('hidden')) {
           closePlayerModal();
-        } else if (!addVideoModal.classList.contains('hidden')) {
-          closeAddModal();
         }
       }
     });
