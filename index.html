@@ -1080,16 +1080,35 @@
 
     // ==================== LİSTE KOPYALAMA ====================
     copyListBtn.addEventListener('click', async () => {
-      const codeSnippet = `const videos = ${JSON.stringify(videos, null, 2)};`;
+      const grouped = new Map();
+      for (const v of videos) {
+        if (!grouped.has(v.category)) grouped.set(v.category, []);
+        grouped.get(v.category).push(v);
+      }
+      const lines = [];
+      for (const [cat, items] of grouped.entries()) {
+        lines.push(cat);
+        items.forEach((v) => {
+          lines.push(`    ${v.title}: ${v.youtube}`);
+        });
+      }
+      const treeText = lines.join('\n');
+
       try {
-        await navigator.clipboard.writeText(codeSnippet);
-        const originalText = copyListBtn.textContent;
+        await navigator.clipboard.writeText(treeText);
+        const orig = copyListBtn.textContent;
         copyListBtn.textContent = 'Kopyalandı!';
-        setTimeout(() => {
-          copyListBtn.textContent = originalText;
-        }, 1800);
+        setTimeout(() => (copyListBtn.textContent = orig), 1800);
       } catch (_) {
-        alert('Kopyalama izni verilemedi; dosyadaki `videos` dizisini doğrudan düzenleyebilirsiniz.');
+        const ta = document.createElement('textarea');
+        ta.value = treeText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        const orig = copyListBtn.textContent;
+        copyListBtn.textContent = 'Kopyalandı!';
+        setTimeout(() => (copyListBtn.textContent = orig), 1800);
       }
     });
 
